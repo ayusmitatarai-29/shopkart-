@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ShopKart</title>
+
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+<body>
+
+<header>
+  <!-- NAVBAR -->
+  <div class="navbar">
+    <div class="nav-logo border">
+      <div class="logo">shopkart</div>
+    </div>
+
+    <div class="nav-address border">
+      <p class="add-first">Delivery to</p>
+      <div class="add-icon">
+        <i class="fa-solid fa-location-dot"></i>
+        <p class="add-sec">India</p>
+      </div>
+    </div>
+
+    <!-- SEARCH -->
+    <div class="nav-search">
+      <div class="search-category" onclick="toggleCategory()">All <i class="fa-solid fa-caret-down"></i></div>
+
+      <div class="category-dropdown" id="categoryDropdown">
+        <p onclick="showCategory('makeup')">Makeup</p>
+        <p onclick="showCategory('dresses')">Dresses</p>
+        <p onclick="showCategory('electronics')">Electronics</p>
+        <p onclick="showCategory('books')">Books</p>
+        <p onclick="showCategory('furniture')">Furniture</p>
+        <p onclick="showCategory('home')">Home Decor</p>
+        <p onclick="showCategory('grocery')">Grocery</p>
+      </div>
+
+      <input id="searchInput" placeholder="search Shopkart" class="search-input">
+
+      <div class="search-icon">
+        <i class="fa-solid fa-magnifying-glass"></i>
+      </div>
+    </div>
+
+    <div class="nav-signin border">
+      <p><span>Hello, sign in</span></p>
+    </div>
+
+    <div class="nav-return border" onclick="toggleOrdersDropdown()">
+  <p><span>Returns</span></p>
+  <p class="nav-second">& Orders</p>
+</div>
+
+<div class="orders-dropdown" id="ordersDropdown" style="display:none; position:absolute; background:#fff; border:1px solid #ccc; width:250px; right:0; z-index:1000; max-height:300px; overflow-y:auto; padding:10px;"></div>
+
+    <!-- WISHLIST ICON -->
+    <div class="wishlist-icon" onclick="openWishlist()">
+      <i class="fa-solid fa-heart"></i>
+      <span id="wishlistCount">0</span>
+    </div>
+
+    <!-- CART -->
+    <div class="cart" onclick="openCart()">
+      <i class="fa-solid fa-cart-shopping"></i>
+      <span id="cartCount">0</span>
+    </div>
+  </div>
+
+  <!-- PANEL -->
+  <div class="panel">
+    <div class="panel-all" onclick="toggleMenu()">
+      <i class="fa-solid fa-bars"></i> All
+    </div>
+    <div class="panel-ops">
+      <p>Today's Deals</p>
+      <p>Customer Service</p>
+      <p>Registry</p>
+      <p>Gift cards</p>
+      <p>Sell</p>
+      <p>Buy Again</p>
+      <p>Home Improvement</p>
+      <p>Health, Household and PersonalCare</p>
+      <p>Books</p>
+    </div>
+    <div class="panel-deals">
+      Shop deals in electronics
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero-section">
+  <div class="hero-container">
+    <div class="hero-slide"><img src="images/Hero sec2.jpg"></div>
+    <div class="hero-slide"><img src="images/hero_image.jpg"></div>
+    <div class="hero-slide"><img src="images/hero sec6.jpg"></div>
+    <div class="hero-slide"><img src="images/hero sec9.jpg"></div>
+    <div class="hero-slide"><img src="images/Monsoon_Heros.jpg"></div>
+    <div class="hero-slide"><img src="images/hero sec4.jpg"></div>
+  </div>
+
+  <button class="hero-btn left" id="heroLeft">
+    <i class="fa-solid fa-chevron-left"></i>
+  </button>
+
+  <button class="hero-btn right" id="heroRight">
+    <i class="fa-solid fa-chevron-right"></i>
+  </button>
+</section>
+
+<!-- MAIN PRODUCT CARDS -->
+<main class="main">
+  <div class="card-product-container">
+    <!-- CARD 1 -->
+    <div class="card-product">
+      <h2>Appliances for your home | Up to 55% off</h2>
+      <div class="card-product-nested-card">
+        <div class="card-nested"><img src="images/ac.jpg"><p>Air Conditioner</p></div>
+        <div class="card-nested"><img src="images/washing machine.jpg"><p>Washing Machine</p></div>
+        <div class="card-nested"><img src="images/refri.jpg"><p>Refrigerator</p></div>
+        <div class="card-nested"><img src="images/micro.jpg"><p>Microwave</p></div>
+      </div>
+      <button class="card-product-btn">See more</button>
+    </div>
+
+    <!-- CARD 2 -->
+    <div class="card-product">
+      <h2>Starting ₹199 | Home essentials</h2>
+      <div class="card-product-nested-card">
+        <div class="card-nested"><img src="images/p1.jpg"><p>Bedsheets</p></div>
+        <div class="card-nested"><img src="images/p2.jpg"><p>Curtains</p></div>
+        <div class="card-nested"><img src="images/iron bording.png"><p>Ironing board</p></div>
+        <div class="card-nested"><img src="images/p4.jpg"><p>Home decor</p></div>
+      </div>
+      <button class="card-product-btn">See more</button>
+    </div>
+
+    <!-- CARD 3 -->
+    <div class="card-product">
+      <h2>Revamp your home in style</h2>
+      <div class="card-product-nested-card">
+        <div class="card-nested"><img src="images/r1.jpg"><p>Cushion covers</p></div>
+        <div class="card-nested"><img src="images/r2.jpg"><p>Figurines</p></div>
+        <div class="card-nested"><img src="images/r3.jpg"><p>Storage</p></div>
+        <div class="card-nested"><img src="images/r4.jpg"><p>Lighting</p></div>
+      </div>
+      <button class="card-product-btn">See more</button>
+    </div>
+
+    <!-- CARD 4 -->
+    <div class="card-product">
+      <h2>Under ₹499 | Home improvement</h2>
+      <div class="card-product-nested-card">
+        <div class="card-nested"><img src="images/box2_image.jpg"><p>Cleaning supplies</p></div>
+        <div class="card-nested"><img src="images/box2_image.jpg"><p>Bathroom accessories</p></div>
+        <div class="card-nested"><img src="images/box3_image.jpg"><p>Home tools</p></div>
+        <div class="card-nested"><img src="images/micro.jpg"><p>Wallpapers</p></div>
+      </div>
+      <button class="card-product-btn">See more</button>
+    </div>
+  </div>
+</main>
+
+<!-- CATEGORY + FILTER -->
+<section id="categorySection" style="display:none; padding:20px;">
+  <h2 id="categoryTitle"></h2>
+
+  <div class="category-layout">
+    <div class="filter-sidebar">
+      <h3>BRAND</h3>
+      <div id="brandContainer"></div>
+
+      <h3>PRICE</h3>
+      <input type="range" id="priceRange" min="0" max="60000" step="500">
+      <p id="priceValue"></p>
+
+      <h3>COLOR</h3>
+      <label><input type="checkbox" value="black" class="colorFilter"> Black</label>
+      <label><input type="checkbox" value="blue" class="colorFilter"> Blue</label>
+      <label><input type="checkbox" value="red" class="colorFilter"> Red</label>
+
+      <h3>RATING</h3>
+      <label><input type="checkbox" value="4" class="ratingFilter"> 4★ & above</label>
+      <label><input type="checkbox" value="3" class="ratingFilter"> 3★ & above</label>
+    </div>
+
+    <div class="products-area" id="categoryProducts"></div>
+  </div>
+</section>
+
+<!-- SIDE MENU -->
+<div class="overlay" id="overlay" onclick="toggleMenu()"></div>
+<div class="side-menu" id="sideMenu">
+  <h3>Menu</h3>
+  <p>Your Account</p>
+  <p>Orders</p>
+  <p>Cart</p>
+  <p>Return</p>
+</div>
+
+<!-- WISHLIST PANEL -->
+<div id="wishlistPanel" class="wishlist-panel">
+  <div class="wishlist-header">
+    <h2>My Wishlist</h2>
+    <span onclick="closeWishlist()">✖</span>
+  </div>
+  <div id="wishlistItems"></div>
+</div>
+
+<!-- CART PANEL -->
+<div id="cartPanel" class="cart-panel">
+  <div class="cart-header">
+    <h2>Your Cart</h2>
+    <span onclick="closeCart()">✖</span>
+  </div>
+
+  <div id="cartItems">
+  </div>
+  <h3 id="totalPrice"></h3>
+  <button onclick="goToCheckout()">Proceed to Buy</button>
+</div>
+<!-- CHECKOUT PAGE -->
+<div id="checkoutPage" style="display:none;">
+  <h2>Price Details</h2>
+  <p id="itemCount"></p>
+  <div id="checkoutItems"></div>
+  <p>Total MRP: <span id="checkoutTotalMRP"></span></p>
+  <p>Discount: <span id="checkoutDiscount"></span></p>
+  <p>Final Total: <span id="checkoutFinalTotal"></span></p>
+  
+  <h3>Delivery Address</h3>
+  <div id="addressDisplay"></div>
+  <form id="addressForm" style="display:none;">
+    <input type="text" id="nameInput" placeholder="Name" required>
+    <input type="text" id="streetInput" placeholder="Street" required>
+    <input type="text" id="cityInput" placeholder="City" required>
+    <input type="text" id="pincodeInput" placeholder="Pincode" required>
+    <button type="submit">Save Address</button>
+  </form>
+  <button id="changeAddressBtn">Change Address</button>
+
+  <h3>Payment Method</h3>
+  <div id="paymentSection">
+    <label><input type="radio" name="paymentMethod" value="cod"> Cash on Delivery</label>
+    <label><input type="radio" name="paymentMethod" value="card"> Card</label>
+    <label><input type="radio" name="paymentMethod" value="upi"> PhonePe/UPI</label>
+    <p>Total Amount: ₹<span id="payAmount">0</span></p>
+    <button id="payBtn">Pay</button>
+    <div id="paymentFormDetails"></div>
+  </div>
+</div>
+
+<script src="javascript.js"></script>
+<script src="orders.js"></script>
+
+<!-- CART OVERLAY (needed for cart panel) -->
+<div id="cartOverlay" class="cart-overlay" onclick="closeCart()"></div>
+<!-- ORDER CONFIRMATION -->
+<div id="orderConfirmation" style="display:none;">
+  <h2>Order Confirmed!</h2>
+  <p>Thank you for shopping with us. Your order will be delivered soon.</p>
+  <button onclick="document.getElementById('orderConfirmation').style.display='none'">Close</button>
+</div>
+
+<!-- SIGN IN MODAL -->
+<div id="signInModal" class="signin-modal">
+  <div class="signin-box">
+
+    <h2>ShopKart Sign In</h2>
+
+    <form id="signInForm">
+
+      <input type="text" id="userName" placeholder="Full Name" required>
+
+      <input type="text" id="phone" placeholder="Phone Number" required>
+
+      <input type="text" id="flat" placeholder="Flat / House No" required>
+
+      <input type="text" id="address" placeholder="Street / Area" required>
+
+      <input type="text" id="district" placeholder="District" required>
+
+      <input type="text" id="pincode" placeholder="Pincode" required>
+
+      <button type="submit">Submit</button>
+
+    </form>
+
+    <button onclick="closeSignIn()">Cancel</button>
+
+  </div>
+</div>
+
+
+<!-- FOOTER -->
+<footer class="footer">
+
+  <div class="footer-top">
+    <p onclick="window.scrollTo({top:0, behavior:'smooth'})">Back to top</p>
+  </div>
+
+  <div class="footer-main">
+
+    <div class="footer-column">
+      <h3>Get to Know Us</h3>
+      <p>About Us</p>
+      <p>Careers</p>
+      <p>Press Releases</p>
+      <p>ShopKart Science</p>
+    </div>
+
+    <div class="footer-column">
+      <h3>Connect with Us</h3>
+      <p>Facebook</p>
+      <p>Twitter</p>
+      <p>Instagram</p>
+    </div>
+
+    <div class="footer-column">
+      <h3>Make Money with Us</h3>
+      <p>Sell on ShopKart</p>
+      <p>Affiliate Program</p>
+      <p>Advertise Your Products</p>
+    </div>
+
+    <div class="footer-column">
+      <h3>Let Us Help You</h3>
+      <p>Your Account</p>
+      <p>Returns Centre</p>
+      <p>Help</p>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2026 ShopKart | All Rights Reserved</p>
+  </div>
+
+</footer>
+
+
+
+
+
+
+
+
+
+
+</body>
+</html>
